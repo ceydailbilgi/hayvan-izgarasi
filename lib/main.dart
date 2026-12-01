@@ -1,3 +1,4 @@
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 
 void main() => runApp(const HayvanApp());
@@ -19,8 +20,14 @@ class HayvanIzgarasi extends StatelessWidget {
   const HayvanIzgarasi({super.key});
 
   static const hayvanlar = [
-    ('Kedi', '🐱'), ('Köpek', '🐶'), ('Aslan', '🦁'), ('Fil', '🐘'),
-    ('Tavşan', '🐰'), ('Maymun', '🐵'), ('Penguen', '🐧'), ('Kurbağa', '🐸'),
+    ('Kedi', '🐱', 'kedi.wav'),
+    ('Köpek', '🐶', 'kopek.wav'),
+    ('Koyun', '🐑', 'koyun.wav'),
+    ('İnek', '🐮', 'inek.wav'),
+    ('Horoz', '🐓', 'horoz.wav'),
+    ('At', '🐴', 'at.wav'),
+    ('Keçi', '🐐', 'keci.wav'),
+    ('Aslan', '🦁', 'aslan.wav'),
   ];
 
   @override
@@ -33,12 +40,13 @@ class HayvanIzgarasi extends StatelessWidget {
         mainAxisSpacing: 16,
         crossAxisSpacing: 16,
         children: [
-          for (final (ad, emoji) in hayvanlar)
+          for (final (ad, emoji, ses) in hayvanlar)
             Card(
               child: InkWell(
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
-                    builder: (_) => HayvanDetay(ad: ad, emoji: emoji),
+                    builder: (_) =>
+                        HayvanDetay(ad: ad, emoji: emoji, ses: ses),
                   ),
                 ),
                 child: Column(
@@ -58,9 +66,15 @@ class HayvanIzgarasi extends StatelessWidget {
 }
 
 class HayvanDetay extends StatefulWidget {
-  const HayvanDetay({super.key, required this.ad, required this.emoji});
+  const HayvanDetay({
+    super.key,
+    required this.ad,
+    required this.emoji,
+    required this.ses,
+  });
   final String ad;
   final String emoji;
+  final String ses;
 
   @override
   State<HayvanDetay> createState() => _HayvanDetayState();
@@ -68,6 +82,8 @@ class HayvanDetay extends StatefulWidget {
 
 class _HayvanDetayState extends State<HayvanDetay>
     with SingleTickerProviderStateMixin {
+  final AudioPlayer _oynatici = AudioPlayer();
+
   late final AnimationController _kontrol = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 600),
@@ -79,13 +95,19 @@ class _HayvanDetayState extends State<HayvanDetay>
 
   @override
   void dispose() {
+    _oynatici.dispose();
     _kontrol.dispose();
     super.dispose();
   }
 
-  void _sesCikar() {
-    // Ses dosyaları gelince burada çalacağız.
+  Future<void> _sesCikar() async {
     _kontrol.forward(from: 0);
+    try {
+      await _oynatici.stop();
+      await _oynatici.play(AssetSource('sounds/${widget.ses}'));
+    } catch (e) {
+      debugPrint('Ses çalınamadı: $e');
+    }
   }
 
   @override

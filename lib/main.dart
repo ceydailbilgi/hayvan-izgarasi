@@ -131,14 +131,15 @@ class _HayvanDetayState extends State<HayvanDetay>
               icon: const Icon(Icons.volume_up),
             ),
             const SizedBox(height: 24),
-            if (widget.ad == 'Kedi')
-              FilledButton.tonalIcon(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const KediBoyama()),
+            FilledButton.tonalIcon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => HayvanBoyama(ad: widget.ad),
                 ),
-                icon: const Icon(Icons.brush),
-                label: const Text('Boya'),
               ),
+              icon: const Icon(Icons.brush),
+              label: const Text('Boya'),
+            ),
           ],
         ),
       ),

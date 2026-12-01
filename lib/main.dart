@@ -1,6 +1,8 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 
+import 'boyama.dart';
+
 void main() => runApp(const HayvanApp());
 
 class HayvanApp extends StatelessWidget {
@@ -128,6 +130,15 @@ class _HayvanDetayState extends State<HayvanDetay>
               onPressed: _sesCikar,
               icon: const Icon(Icons.volume_up),
             ),
+            const SizedBox(height: 24),
+            if (widget.ad == 'Kedi')
+              FilledButton.tonalIcon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const KediBoyama()),
+                ),
+                icon: const Icon(Icons.brush),
+                label: const Text('Boya'),
+              ),
           ],
         ),
       ),

@@ -1,4 +1,4 @@
-package com.example.hayvan_izgarasi
+package com.ceydailbilgi.hayvanboya
 
 import io.flutter.embedding.android.FlutterActivity
 

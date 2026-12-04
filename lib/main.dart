@@ -11,7 +11,7 @@ class HayvanApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Hayvan Izgarası',
+      title: 'Hayvan Sesleri ve Boyama',
       theme: ThemeData(colorSchemeSeed: Colors.green),
       home: const HayvanIzgarasi(),
     );

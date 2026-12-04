@@ -1,4 +1,5 @@
 import java.io.FileInputStream
+import java.io.InputStreamReader
 import java.util.Properties
 
 plugins {
@@ -9,7 +10,10 @@ plugins {
 
 val keystorePropertiesFile = rootProject.file("key.properties")
 val keystoreProperties = Properties().apply {
-    if (keystorePropertiesFile.exists()) load(FileInputStream(keystorePropertiesFile))
+    // UTF-8 ile oku: şifrede Türkçe karakter (ı, ş, ğ…) olsa da doğru okunur.
+    if (keystorePropertiesFile.exists()) {
+        InputStreamReader(FileInputStream(keystorePropertiesFile), Charsets.UTF_8).use { load(it) }
+    }
 }
 
 android {
